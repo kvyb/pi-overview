@@ -1,7 +1,7 @@
 {
   "name": "pi-overview",
-  "version": "0.1.1",
-  "description": "Get a short Pi session briefing and ask about current work or subagents. Each view sends context to your active model and may cost tokens.",
+  "version": "0.1.2",
+  "description": "Lost the thread? Get a short briefing on your Pi session and subagents, then ask questions in the same TUI panel. Uses your active model.",
   "type": "module",
   "keywords": [
     "pi-package",
@@ -24,6 +24,7 @@
     "url": "https://github.com/kvyb/pi-overview/issues"
   },
   "files": [
+    "assets",
     "extensions",
     "README.md",
     "LICENSE"
@@ -50,7 +51,8 @@
   "pi": {
     "extensions": [
       "./extensions/overview.ts"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/kvyb/pi-overview/v0.1.2/assets/overview-panel.png"
   },
   "publishConfig": {
     "access": "public"

@@ -11,6 +11,8 @@ Lost the thread in a long [Pi](https://pi.dev) session?
 
 You can ask questions about the session without leaving the panel. Overview is temporary, so it does not replace Pi's footer or editor.
 
+![Pi Overview briefing panel](https://raw.githubusercontent.com/kvyb/pi-overview/v0.1.2/assets/overview-panel.png)
+
 ## Install
 
 ```bash

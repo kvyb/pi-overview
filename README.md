@@ -1,6 +1,15 @@
 # pi-overview
 
-An on-demand AI briefing for your current [Pi](https://pi.dev) session. It explains the goal, recent work, active main-agent activity, and subagent findings in a compact native TUI overlay, then lets you ask follow-up questions.
+Lost the thread in a long [Pi](https://pi.dev) session?
+
+`pi-overview` opens a short briefing that tells you:
+
+- what the session is trying to do
+- what changed recently
+- what the main agent is doing now
+- what the subagents found
+
+You can ask questions about the session without leaving the panel. Overview is temporary, so it does not replace Pi's footer or editor.
 
 ## Install
 
@@ -8,36 +17,42 @@ An on-demand AI briefing for your current [Pi](https://pi.dev) session. It expla
 pi install npm:pi-overview
 ```
 
-Requires Pi 0.84.4 or newer.
+## Open it
 
-## Use
+```text
+/overview
+/overview What is blocking this work?
+```
 
-- `/overview` opens a concise session briefing.
-- `/overview <question>` opens the briefing and answers that question.
-- Inside the panel, use `a` or `?` to ask, `r` to refresh, arrow keys or the mouse wheel to scroll, and `q` or `Esc` to close.
+Inside the panel:
 
-Overview uses your active model and works only in Pi's interactive TUI.
+| Key | Action |
+| --- | --- |
+| `a` or `?` | Ask a question |
+| `r` | Refresh the briefing |
+| Arrow keys or mouse wheel | Scroll |
+| `q` or `Esc` | Close |
 
-## What It Reads
+## What happens
 
-Overview builds a bounded snapshot from:
+Overview reads a bounded snapshot of the current session, including recent requests, active work, context usage, and excerpts from up to eight recent subagent transcripts. It asks your active model for a briefing of about 60 words, then shows the result in a native Pi overlay.
 
-- the current session's recent request thread and active turn
-- current model, working directory, session identity, and context usage
-- live main-agent output while a response is streaming
-- up to eight recent Pi subagent transcripts associated with the session
+Newer main-session evidence takes priority over older subagent reports.
 
-It treats child reports as point-in-time advice and gives newer main-session evidence priority.
+## Privacy and cost
 
-## Privacy And Cost
+> Opening Overview, refreshing it, and each question make separate requests to your active model. Normal provider charges may apply. These requests can include recent session content, file paths, tool arguments, and subagent transcript excerpts.
 
-Running Overview makes an additional request to your active model. Recent session content and child transcripts are sent to that model provider, which may incur usage costs. If subagents used a different provider, their transcript content is still included in the Overview request. Do not run it on sessions containing material you do not want sent to the active provider.
+If a subagent used another provider, its transcript excerpt is still sent to your currently active provider. Avoid Overview when the session contains material you do not want sent there.
 
 Overview starts no server, writes no report, and adds nothing to the agent's conversation context.
 
-## Why Another Session UI?
+## Requirements
 
-Overview does not replace Pi's footer or editor. It is a transient explanation layer rather than a permanent metrics dashboard: open it when you need to recover the thread, understand what subagents are doing, or ask where the work stands.
+- Pi 0.84.4 or newer
+- Node.js 22.19 or newer
+- Pi's interactive TUI
+- an active model with working authentication
 
 ## Development
 

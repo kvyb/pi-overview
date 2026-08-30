@@ -1,0 +1,58 @@
+{
+  "name": "pi-overview",
+  "version": "0.1.0",
+  "description": "On-demand AI briefings and Q&A for your current Pi session and subagents",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "session-overview",
+    "subagents",
+    "tui"
+  ],
+  "author": {
+    "name": "kvyb",
+    "url": "https://github.com/kvyb"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kvyb/pi-overview.git"
+  },
+  "homepage": "https://github.com/kvyb/pi-overview#readme",
+  "bugs": {
+    "url": "https://github.com/kvyb/pi-overview/issues"
+  },
+  "files": [
+    "extensions",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "^0.84.4",
+    "@earendil-works/pi-coding-agent": "^0.84.4",
+    "@earendil-works/pi-tui": "^0.84.4",
+    "@types/node": "^22.19.19",
+    "typescript": "^5.9.3"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/overview.ts"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
